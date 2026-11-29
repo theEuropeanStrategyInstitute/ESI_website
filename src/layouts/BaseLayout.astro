@@ -13,7 +13,7 @@ const canonical = new URL(
   Astro.site ?? Astro.url.origin,
 ).toString();
 
-const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const gtmId = "GTM-TLD3T9B5";
 ---
 
 <!doctype html>
@@ -26,26 +26,28 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {ga4Id && (
-      <>
-        <script
-          is:inline
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-        ></script>
-        <script is:inline define:vars={{ ga4Id }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            // eslint-disable-next-line prefer-rest-params
-            dataLayer.push(arguments);
-          }
-          gtag("js", new Date());
-          gtag("config", ga4Id);
-        </script>
-      </>
-    )}
+    <script is:inline define:vars={{ gtmId }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        const f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", gtmId);
+    </script>
   </head>
   <body>
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
     <slot />
   </body>
 </html>
