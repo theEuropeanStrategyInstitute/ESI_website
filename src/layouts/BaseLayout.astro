@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import CookieBanner from "../components/CookieBanner.astro";
 
 interface Props {
   title: string;
@@ -26,6 +27,29 @@ const gtmId = "GTM-TLD3T9B5";
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      // Consent Mode v2: analytics is denied until the visitor accepts.
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        // gtag requires the `arguments` object itself, not a rest array.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        wait_for_update: 500,
+      });
+      try {
+        if (localStorage.getItem("esi-cookie-consent") === "granted") {
+          window.gtag("consent", "update", { analytics_storage: "granted" });
+        }
+      } catch {
+        // Storage unavailable: stay on the denied default.
+      }
+    </script>
     <script is:inline define:vars={{ gtmId }}>
       (function (w, d, s, l, i) {
         w[l] = w[l] || [];
@@ -49,5 +73,6 @@ const gtmId = "GTM-TLD3T9B5";
       ></iframe>
     </noscript>
     <slot />
+    <CookieBanner />
   </body>
 </html>

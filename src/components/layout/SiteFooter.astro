@@ -27,7 +27,7 @@ const resourceLinks: [string, string][] = [
   ["Careers", "#"],
 ];
 
-// Cookies and Accessibility have no pages yet — link as "#" until those are built.
+// Cookies reopens the consent banner; Accessibility has no page yet — link as "#".
 const legalLinks: [string, string][] = [
   ["Privacy", "/privacy"],
   ["Legal & Governance", "/legal"],
@@ -254,7 +254,12 @@ const legalLinks: [string, string][] = [
     </span>
     <div class="footer-base-right">
       {legalLinks.map(([label, href]) => (
-        <a href={href}>{label}</a>
+        <a
+          href={href}
+          data-cookie-settings={label === "Cookies" ? "" : undefined}
+        >
+          {label}
+        </a>
       ))}
       <span class="footer-lang">
         EN
