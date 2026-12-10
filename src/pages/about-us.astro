@@ -125,7 +125,7 @@ const cardGroups: Array<{
                 {person.photo && (
                   <Image
                     src={person.photo}
-                    alt=""
+                    alt={person.name}
                     widths={[302, 604]}
                     sizes="(max-width: 768px) 50vw, 25vw"
                     class="expert-photo-img"
@@ -193,7 +193,7 @@ const cardGroups: Array<{
               {person.photo && (
                 <Image
                   src={person.photo}
-                  alt=""
+                  alt={person.name}
                   widths={[302, 604]}
                   sizes="(max-width: 768px) 50vw, 25vw"
                   class="expert-photo-img"
@@ -312,7 +312,7 @@ const cardGroups: Array<{
       </p>
       <div class="sector-list">
         {sectors.map((sector, index) => (
-          <a href="/projects#sectors">
+          <a href="/projects/#sectors">
             <span class="index">0{index + 1}</span>
             <strong>{sector.title}</strong>
             <Arrow />

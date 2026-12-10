@@ -109,7 +109,7 @@ export function EnquiryForm({
         <label className="privacy-check">
           <input name="privacy" type="checkbox" required />
           <span>
-            I have read and accept the <a href="/privacy">Privacy notice</a>.
+            I have read and accept the <a href="/privacy/">Privacy notice</a>.
           </span>
         </label>
         <button
@@ -168,7 +168,7 @@ export function EnquiryForm({
         <label className="privacy-check">
           <input name="privacy" type="checkbox" required />
           <span>
-            I have read and accept the <a href="/privacy">Privacy notice</a>.
+            I have read and accept the <a href="/privacy/">Privacy notice</a>.
           </span>
         </label>
         <button
@@ -229,7 +229,7 @@ export function EnquiryForm({
       <label className="privacy-check">
         <input name="privacy" type="checkbox" required />
         <span>
-          I have read and accept the <a href="/privacy">Privacy notice</a>.
+          I have read and accept the <a href="/privacy/">Privacy notice</a>.
         </span>
       </label>
       <button

@@ -94,10 +94,12 @@ export function CouncilCarousel({ council }: { council: CouncilMember[] }) {
               {person.photo && (
                 <img
                   src={person.photo.src}
-                  alt=""
+                  alt={person.name}
                   width={person.photo.width}
                   height={person.photo.height}
                   className="expert-photo-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               )}
             </div>

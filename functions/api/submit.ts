@@ -95,6 +95,14 @@ async function appendToSheet(
   }
 }
 
+// Any non-POST method (a crawler's GET, for instance) gets a real 405 instead
+// of falling through to the static site's HTML.
+export const onRequest: PagesFunction<Env> = async () =>
+  new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+    status: 405,
+    headers: { "Content-Type": "application/json", Allow: "POST" },
+  });
+
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   let data: FormData;
   try {

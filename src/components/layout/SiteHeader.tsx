@@ -5,11 +5,11 @@ import esiWhite from "../../assets/esi-white.png";
 const Arrow = () => <span aria-hidden="true">→</span>;
 
 const navLinks: { href: string; label: string }[] = [
-  { href: "/about-us", label: "About us" },
-  { href: "/mission", label: "Mission" },
-  { href: "/projects", label: "Our work" },
-  { href: "/council-experts", label: "Council & Experts" },
-  { href: "/partnership", label: "Partner with us" },
+  { href: "/about-us/", label: "About us" },
+  { href: "/mission/", label: "Mission" },
+  { href: "/projects/", label: "Our work" },
+  { href: "/council-experts/", label: "Council & Experts" },
+  { href: "/partnership/", label: "Partner with us" },
 ];
 
 export function SiteHeader({ solid = false }: { solid?: boolean }) {
@@ -42,7 +42,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
     };
   }, []);
 
-  const isActive = (href: string): boolean => currentPath === href;
+  const isActive = (href: string): boolean => currentPath === href.replace(/\/+$/, "");
 
   useEffect(() => {
     let frame = 0;
@@ -106,7 +106,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             {link.label}
           </a>
         ))}
-        <a href="/member" className="nav-contact">
+        <a href="/member/" className="nav-contact">
           Become a member <Arrow />
         </a>
       </nav>
@@ -124,7 +124,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
               {link.label}
             </a>
           ))}
-          <a href="/member" className="nav-contact">
+          <a href="/member/" className="nav-contact">
             Become a member <Arrow />
           </a>
         </nav>

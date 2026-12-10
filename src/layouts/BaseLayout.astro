@@ -5,14 +5,70 @@ import CookieBanner from "../components/CookieBanner.astro";
 interface Props {
   title: string;
   description: string;
+  /** Only for pages that must stay out of search, such as the 404 page. */
+  noindex?: boolean | undefined;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 
 const canonical = new URL(
   Astro.url.pathname,
   Astro.site ?? Astro.url.origin,
 ).toString();
+
+const siteUrl = (Astro.site ?? new URL(Astro.url.origin)).toString();
+const organizationId = `${siteUrl}#organization`;
+const websiteId = `${siteUrl}#website`;
+
+const structuredData: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "NGO"],
+      "@id": organizationId,
+      name: "The European Strategy Institute",
+      legalName: "The European Strategy Institute ASBL",
+      url: siteUrl,
+      logo: new URL("/assets/esi-navy.png", siteUrl).toString(),
+      image: new URL("/og-image.png", siteUrl).toString(),
+      description:
+        "Independent think tank and strategic platform bridging Central Europe and Brussels. Strategic insight, dialogue, and cross-border coalitions.",
+      email: "info@esi-eu.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Rue d'Arlon 25",
+        addressLocality: "Brussels",
+        addressCountry: "BE",
+      },
+      sameAs: [
+        "https://www.linkedin.com/company/the-european-strategy-institute/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: siteUrl,
+      name: "The European Strategy Institute",
+      inLanguage: "en",
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      isPartOf: { "@id": websiteId },
+      about: { "@id": organizationId },
+      inLanguage: "en",
+    },
+  ],
+};
+
+// Escape "<" so page data can never close the script tag early.
+const structuredDataJson = JSON.stringify(structuredData).replace(
+  /</g,
+  "\\u003c",
+);
 
 const ogImage = new URL(
   "/og-image.png",
@@ -29,8 +85,22 @@ const gtmId = "GTM-TLD3T9B5";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="robots"
+      content={
+        noindex
+          ? "noindex, follow"
+          : "index, follow, max-snippet:-1, max-image-preview:large"
+      }
+    />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={structuredDataJson}
+    ></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="The European Strategy Institute" />
     <meta property="og:title" content={title} />

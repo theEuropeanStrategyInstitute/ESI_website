@@ -12,9 +12,10 @@ interface Props {
   pageTitle?: string;
   description?: string;
   heroImage?: ImageMetadata;
+  noindex?: boolean | undefined;
 }
 
-const { eyebrow, title, intro, pageTitle, description, heroImage } =
+const { eyebrow, title, intro, pageTitle, description, heroImage, noindex } =
   Astro.props;
 
 const stripHtml = (value: string): string => value.replace(/<[^>]*>/g, "");
@@ -23,7 +24,11 @@ const finalPageTitle =
 const finalDescription = stripHtml(description || intro);
 ---
 
-<BaseLayout title={finalPageTitle} description={finalDescription}>
+<BaseLayout
+  title={finalPageTitle}
+  description={finalDescription}
+  noindex={noindex}
+>
   <div class="website inner-page">
     <a class="skip" href="#main-content">
       Skip to content
@@ -38,7 +43,7 @@ const finalDescription = stripHtml(description || intro);
           <div class="page-hero-bg" aria-hidden="true">
             <Image
               src={heroImage}
-              alt=""
+              alt={finalPageTitle}
               widths={[800, 1600, 2400]}
               sizes="100vw"
             />

@@ -6,6 +6,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://esi-eu.com",
   output: "static",
+  trailingSlash: "always",
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
