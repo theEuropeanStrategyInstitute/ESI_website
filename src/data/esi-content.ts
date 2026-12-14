@@ -365,7 +365,7 @@ export const council: Person[] = [
   person({
     name: "Dr Frank Umbach",
     role: "Head of Research of the European Custer for Climate, Energy and Resource Security (EUCERS)",
-    photoSlug: "Frank_Umbach",
+    photoSlug: "Frank_Umbach1",
     bio: "Head of Research of the European Custer for Climate, Energy and Resource Security (EUCERS); previously Research Director of EUCERS as part of King’s College in London from 2010-2020) at the Center for Advanced Security, Strategic and Integration Studies (CASSIS), University of Bonn/Germany; Senior Lecturer at the University of Bonn; Adjunct Senior Fellow at the S. Rajaratnam School of International Studies (RSIS) at the Nanyan Technological University (NTU) in Singapore; and an international and strategic senior consultant on energy security as well as resource/raw material supply resilience, geopolitical risks (management), cyber security and critical (energy) infrastructure protection (CEIP), and (maritime) security policies in Europe/Russia/Eurasia and Asia-Pacific. He is also NATO-consultant on energy and geopolitical conflicts since 2012 and regular presenter at official high-ranking NATO-conferences, a key note speaker, author of about 600 publications in more than 30 countries worldwide and a senior advisor of the German start up BlueRock Security and Resilience Strategies GmbH, protecting and enhancing the resilience of critical infrastructures.",
   }),
 ];
@@ -412,7 +412,7 @@ export const experts: Person[] = [
   person({
     name: "Dr Frank Umbach",
     role: "Expert in Energy Security, Geopolitics & Strategic Resilience",
-    photoSlug: "Frank_Umbach",
+    photoSlug: "Frank_Umbach1",
     bio: "Head of Research of the European Custer for Climate, Energy and Resource Security (EUCERS); previously Research Director of EUCERS as part of King’s College in London from 2010-2020) at the Center for Advanced Security, Strategic and Integration Studies (CASSIS), University of Bonn/Germany; Senior Lecturer at the University of Bonn; Adjunct Senior Fellow at the S. Rajaratnam School of International Studies (RSIS) at the Nanyan Technological University (NTU) in Singapore; and an international and strategic senior consultant on energy security as well as resource/raw material supply resilience, geopolitical risks (management), cyber security and critical (energy) infrastructure protection (CEIP), and (maritime) security policies in Europe/Russia/Eurasia and Asia-Pacific. He is also NATO-consultant on energy and geopolitical conflicts since 2012 and regular presenter at official high-ranking NATO-conferences, a key note speaker, author of about 600 publications in more than 30 countries worldwide and a senior advisor of the German start up BlueRock Security and Resilience Strategies GmbH, protecting and enhancing the resilience of critical infrastructures.",
   }),
 ];
