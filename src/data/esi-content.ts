@@ -286,6 +286,12 @@ export const founders: Person[] = [
     bio: "Senior Adviser at the European Investment Bank (EIB) Group, where he previously served as Director of Communications from 2014 to 2025. With an extensive career in journalism, media and communications management, he has held senior positions across leading international organisations. Before joining the EIB Group, he served as Deputy Director of Communication and Public Affairs at the Organisation for Economic Co-operation and Development (OECD). Earlier in his career, he spent over two decades at the British Broadcasting Corporation (BBC), holding various roles spanning journalism, policy and strategy, with a focus on global communications, policy and media. His professional experience also includes working at the European Broadcasting Union in Geneva, serving as a senior consultant in media, telecommunications and technology in Brussels, and holding positions at the European Parliament and the European Commission. Matteo holds a master’s degree in international relations and is the author of both fiction and non-fiction works.",
     photoSlug: "matteo_maggiore",
   }),
+  person({
+    name: "Tomasz Zjawiony (Poland)",
+    role: "Co-founder",
+    bio: " An entrepreneur and business leader with extensive experience in international economic cooperation, investment development and business representation at national and European levels. He serves as President and General Director of the Chamber of Commerce and Industry in Katowice, Vice President of European Entrepreneurs CEA-PME in Brussels and Honorary Consul of the Republic of Slovenia in Poland. From 2021 to 2025, he served as Vice President of the Polish Chamber of Commerce. Throughout his career, he has held senior executive and supervisory board positions, advising international corporations and supporting investment development across Central Europe.  He is an organiser of the European Congress of Small and Medium Enterprises and chairs the SME Committee at the Polish Chamber of Commerce. He also serves on the Council of the Silesian University of Technology and the Social and Economic Council of the Silesian Metropolis.  His professional activities focus on strengthening European business competitiveness, fostering cross-border economic cooperation and advancing dialogue between businesses, public institutions and academia.  He holds an Executive MBA from IAE Aix-en-Provence Graduate School of Management.",
+    photoSlug: "Tomasz_zjawiony1",
+     }),
 ];
 
 export const executiveTeam: Person[] = [
