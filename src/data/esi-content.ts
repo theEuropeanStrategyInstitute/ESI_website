@@ -290,7 +290,7 @@ export const founders: Person[] = [
     name: "Tomasz Zjawiony (Poland)",
     role: "Co-founder",
     bio: " An entrepreneur and business leader with extensive experience in international economic cooperation, investment development and business representation at national and European levels. He serves as President and General Director of the Chamber of Commerce and Industry in Katowice, Vice President of European Entrepreneurs CEA-PME in Brussels and Honorary Consul of the Republic of Slovenia in Poland. From 2021 to 2025, he served as Vice President of the Polish Chamber of Commerce. Throughout his career, he has held senior executive and supervisory board positions, advising international corporations and supporting investment development across Central Europe.  He is an organiser of the European Congress of Small and Medium Enterprises and chairs the SME Committee at the Polish Chamber of Commerce. He also serves on the Council of the Silesian University of Technology and the Social and Economic Council of the Silesian Metropolis.  His professional activities focus on strengthening European business competitiveness, fostering cross-border economic cooperation and advancing dialogue between businesses, public institutions and academia.  He holds an Executive MBA from IAE Aix-en-Provence Graduate School of Management.",
-    photoSlug: "Tomasz_zjawiony1",
+    photoSlug: "Tomasz_Zjawiony1",
      }),
 ];
 
